@@ -10,6 +10,9 @@ A comprehensive Python library for real-time Binance market data via WebSocket c
 - 🛡️ **Robust**: Built-in error handling and connection management
 - 📝 **Well Documented**: Comprehensive examples and documentation
 - 🔌 **Async/Await**: Modern Python async support for high-performance applications
+- 📈 **Backtesting**: Test strategies on historical data with realistic transaction costs
+- 💰 **Paper Trading**: Simulate trading with live market data without real money
+- 📋 **Trade Logging**: Comprehensive logging and analysis of all trades
 
 ## Installation
 
@@ -212,6 +215,38 @@ The library includes comprehensive error handling:
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
+## Trading Strategy Development
+
+This repository now includes tools for developing, backtesting, and paper trading trading strategies:
+
+### Quick Start
+
+1. **Fetch Historical Data**: Use `historical_data.py` to get historical market data
+2. **Create a Strategy**: Inherit from `BaseStrategy` and implement your logic
+3. **Backtest**: Use `backtest_engine.py` to test on historical data
+4. **Paper Trade**: Use `paper_trader.py` to test with live data (no real money)
+
+See `QUICK_START_BACKTESTING.md` for detailed instructions and `BACKTESTING_GUIDELINES.md` for best practices.
+
+### Example Usage
+
+```python
+# Backtest a strategy
+from historical_data import HistoricalDataFetcher
+from backtest_engine import BacktestEngine
+from strategies.example_strategy import MovingAverageCrossoverStrategy
+
+fetcher = HistoricalDataFetcher()
+data = fetcher.fetch_klines('BTCUSDT', '1h', ...)
+
+strategy = MovingAverageCrossoverStrategy('BTCUSDT', 10, 30)
+engine = BacktestEngine(strategy, data)
+results = engine.run()
+print(engine.get_results_summary())
+```
+
 ## Disclaimer
 
 This library is for educational and development purposes. Please ensure compliance with Binance's terms of service and API usage limits. The authors are not responsible for any financial losses or trading decisions made using this library.
+
+**Important**: Always paper trade first before using real money. Backtesting does not guarantee future performance.
