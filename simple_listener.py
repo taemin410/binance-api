@@ -25,9 +25,10 @@ async def simple_price_monitor():
     
     # Add callback for BTC/USDT ticker
     listener.add_callback('btcusdt@ticker', price_callback)
+    listener.add_callback('ethusdt@ticker', price_callback)
     
     # Connect to BTC/USDT ticker stream
-    streams = [BinanceWebSocketListener.get_ticker_stream('btcusdt')]
+    streams = [BinanceWebSocketListener.get_ticker_stream('btcusdt'), BinanceWebSocketListener.get_ticker_stream('ethusdt')]
     
     try:
         print("🚀 Starting Binance WebSocket listener...")
