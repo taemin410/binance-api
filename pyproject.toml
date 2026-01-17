@@ -13,6 +13,7 @@ dependencies = [
     "python-binance>=1.0.19",
     "python-dotenv>=1.0.0",
     "pandas>=2.0.3",
+    "openpyxl>=3.1.5",
 ]
 
 [project.optional-dependencies]

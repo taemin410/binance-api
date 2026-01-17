@@ -1,0 +1,10 @@
+Optimized Strategy Parameters
+==================================================
+
+volume_multiplier: 1.37
+volume_ma_period: 20
+price_ma_period: 50
+min_body_pct: 0.5
+stop_loss_pct: 0.001
+take_profit_pct: 0.005
+ma_threshold: 0.99

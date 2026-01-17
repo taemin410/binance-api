@@ -1,0 +1,55 @@
+Fee & PnL Summary (BacktestEngine)
+=================================
+
+This project separates *price movement PnL* from *fees* and then reconciles
+everything through final capital.
+
+Key Definitions
+---------------
+
+1. Gross PnL (price only)
+   - For each trade:
+       pnl = (exit_price - entry_price) * quantity   # LONG
+     (or reversed for SHORT, though we currently only open LONG in BacktestEngine)
+   - This value ignores fees.
+   - In the metrics this is:
+       gross_pnl = sum(trade["pnl"] for all trades)
+
+2. Fees
+   - For each trade:
+       entry_fees = entry_price * quantity * fee_rate
+       exit_fees  = exit_price  * quantity * fee_rate
+   - Total fees across all trades:
+       total_fees = sum(entry_fees + exit_fees for all trades)
+
+3. Net PnL (after fees)
+   - This is what actually changes your capital:
+       net_pnl = final_capital - initial_capital
+   - In the metrics this is stored as:
+       total_pnl = net_pnl
+
+4. Capital Reconciliation
+   - The following relationship always holds:
+       initial_capital + net_pnl == final_capital
+   - And approximately:
+       gross_pnl - total_fees ≈ net_pnl
+     (small differences can appear from rounding)
+
+Summary Fields in Backtest Results
+----------------------------------
+
+- initial_capital : Starting capital for the backtest
+- final_capital   : Capital after all trades and fees
+- total_pnl       : Net PnL (after fees), i.e. final_capital - initial_capital
+- gross_pnl       : Sum of per-trade price PnL (ignoring fees)
+- total_fees      : Sum of all entry_fees + exit_fees across trades
+
+When reading the BACKTEST RESULTS SUMMARY:
+-----------------------------------------
+
+- **Gross P&L (price)** tells you how much the strategy made from pure price movement.
+- **Total Fees Paid** tells you how much was lost to trading costs.
+- **Net P&L (after fees)** is the actual profit or loss that matches the
+  movement from initial_capital to final_capital.
+
+

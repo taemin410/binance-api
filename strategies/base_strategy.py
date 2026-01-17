@@ -14,6 +14,9 @@ class Signal(Enum):
     SELL = "SELL"
     HOLD = "HOLD"
     CLOSE = "CLOSE"
+    # Extra signals for hedging without closing the main long
+    HEDGE_SHORT = "HEDGE_SHORT"   # open/maintain a separate short hedge
+    HEDGE_CLOSE = "HEDGE_CLOSE"   # close the short hedge
 
 
 class Position:
@@ -95,6 +98,10 @@ class BaseStrategy(ABC):
         self.position: Optional[Position] = None
         self.trades: List[Dict[str, Any]] = []
         self.equity_curve: List[Dict[str, Any]] = []
+        # Total notional currently invested in an open position (for pyramiding/partial logic)
+        self.invested_notional: float = 0.0
+        # Fraction of current position to close on next SELL signal (default: close all)
+        self.close_fraction: float = 1.0
         
         # Strategy state (can be used by subclasses)
         self.data: Optional[pd.DataFrame] = None
@@ -171,4 +178,6 @@ class BaseStrategy(ABC):
         self.equity_curve = []
         self.data = None
         self.current_bar = None
+        self.invested_notional = 0.0
+        self.close_fraction = 1.0
 

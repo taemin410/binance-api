@@ -6,7 +6,7 @@ Example script to run a backtest
 import pandas as pd
 from historical_data import HistoricalDataFetcher
 from backtest_engine import BacktestEngine
-from strategies.example_strategy import MovingAverageCrossoverStrategy
+from strategies.example_strategy import MinimalTradesTrendStrategy
 
 
 def main():
@@ -15,15 +15,15 @@ def main():
     # Initialize data fetcher
     fetcher = HistoricalDataFetcher()
     
-    # Fetch historical data (3 months of 1-hour candles)
+    # Fetch historical data (30 days of 1-minute candles)
     print("📊 Fetching historical data...")
     from datetime import datetime, timedelta
     end_date = datetime.now()
-    start_date = end_date - timedelta(days=90)
+    start_date = end_date - timedelta(days=30)
     
     data = fetcher.fetch_klines(
         symbol='BTCUSDT',
-        interval='1h',
+        interval='1m',
         start_date=start_date,
         end_date=end_date
     )
@@ -31,12 +31,13 @@ def main():
     print(f"✅ Fetched {len(data)} candles")
     print(f"   Period: {data.index[0]} to {data.index[-1]}\n")
     
-    # Create strategy
-    strategy = MovingAverageCrossoverStrategy(
+    # Create strategy: slow MA + band + cooldown to minimize trades
+    strategy = MinimalTradesTrendStrategy(
         symbol='BTCUSDT',
-        fast_period=10,
-        slow_period=30,
-        initial_capital=10000.0
+        ma_period=1000,           # long MA on 1m data (~16–17h)
+        band_pct=0.01,            # require ~1% move beyond MA
+        cooldown_bars=720,        # wait ~12h after an exit before re-entering
+        initial_capital=10000.0,
     )
     
     # Create backtest engine
