@@ -14,6 +14,8 @@ A comprehensive Python library for real-time Binance market data via WebSocket c
 - 💰 **Paper Trading**: Simulate trading with live market data without real money
 - 📋 **Trade Logging**: Comprehensive logging and analysis of all trades
 
+Eminoo
+
 ## Installation
 
 1. Clone this repository:
